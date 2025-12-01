@@ -1,0 +1,129 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.util.ArrayList;
+
+public class CadastroPacientes extends JFrame {
+    private JTextField txtNome, txtIdade, txtPeso, txtAltura, txtPesquisa;
+
+    private ArrayList<Paciente> banco = new ArrayList<>();
+    private int autoId = 1;
+
+    public CadastroPacientes() {
+        super("Cadastro de Pacientes");
+
+        setLayout(new GridLayout(8, 2));
+
+        add(new JLabel("Nome:"));
+        txtNome = new JTextField();
+        add(txtNome);
+
+        add(new JLabel("Idade:"));
+        txtIdade = new JTextField();
+        add(txtIdade);
+
+        add(new JLabel("Peso:"));
+        txtPeso = new JTextField();
+        add(txtPeso);
+
+        add(new JLabel("Altura:"));
+        txtAltura = new JTextField();
+        add(txtAltura);
+
+        JButton btnIncluir = new JButton("Incluir");
+        JButton btnLimpar = new JButton("Limpar");
+        JButton btnMostrar = new JButton("Mostrar Dados");
+        JButton btnPesquisar = new JButton("Pesquisar Nome");
+        JButton btnCreditos = new JButton("Créditos");
+        JButton btnSair = new JButton("Sair");
+
+        txtPesquisa = new JTextField();
+
+        add(new JLabel("Pesquisar por nome:"));
+        add(txtPesquisa);
+
+        add(btnIncluir);
+        add(btnLimpar);
+        add(btnMostrar);
+        add(btnPesquisar);
+        add(btnCreditos);
+        add(btnSair);
+
+        btnIncluir.addActionListener(e -> incluir());
+        btnLimpar.addActionListener(e -> limpar());
+        btnMostrar.addActionListener(e -> mostrar());
+        btnPesquisar.addActionListener(e -> pesquisar());
+        btnCreditos.addActionListener(e -> JOptionPane.showMessageDialog(null, "Dupla: Nome 1 e Nome 2"));
+        btnSair.addActionListener(e -> System.exit(0));
+
+        setSize(400, 400);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setVisible(true);
+    }
+
+    private void incluir() {
+        try {
+            String nome = txtNome.getText();
+            int idade = Integer.parseInt(txtIdade.getText());
+            float peso = Float.parseFloat(txtPeso.getText());
+            float altura = Float.parseFloat(txtAltura.getText());
+
+            banco.add(new Paciente(autoId++, nome, idade, peso, altura));
+            JOptionPane.showMessageDialog(this, "Registro incluído!");
+            limpar();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Erro nos dados digitados!");
+        }
+    }
+
+    private void limpar() {
+        txtNome.setText("");
+        txtIdade.setText("");
+        txtPeso.setText("");
+        txtAltura.setText("");
+        txtPesquisa.setText("");
+    }
+
+    private void mostrar() {
+        StringBuilder sb = new StringBuilder();
+        for (Paciente p : banco) sb.append(p).append("\n");
+        JOptionPane.showMessageDialog(this, sb.length() == 0 ? "Nenhum dado." : sb.toString());
+    }
+
+    private void pesquisar() {
+        String nome = txtPesquisa.getText().toLowerCase();
+        StringBuilder sb = new StringBuilder();
+
+        for (Paciente p : banco) {
+            if (p.getNome().toLowerCase().contains(nome)) sb.append(p).append("\n");
+        }
+
+        JOptionPane.showMessageDialog(this, sb.length() == 0 ? "Nenhum encontrado." : sb.toString());
+    }
+
+    public static void main(String[] args) {
+        new CadastroPacientes();
+    }
+}
+
+class Paciente {
+    private int id;
+    private String nome;
+    private int idade;
+    private float peso;
+    private float altura;
+
+    public Paciente(int id, String nome, int idade, float peso, float altura) {
+        this.id = id;
+        this.nome = nome;
+        this.idade = idade;
+        this.peso = peso;
+        this.altura = altura;
+    }
+
+    public String getNome() { return nome; }
+
+    public String toString() {
+        return String.format("ID: %d | Nome: %s | Idade: %d | Peso: %.2f | Altura: %.2f", id, nome, idade, peso, altura);
+    }
+}
